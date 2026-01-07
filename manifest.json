@@ -1,0 +1,36 @@
+{
+  "name": "Avito, цена за м2",
+  "description": "Подсчёт стоимости квадратного метра жилья для списка избранных квартир на сайте авито",
+  "version": "1.0",
+  "manifest_version": 3,
+  "permissions": [
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.avito.ru/*"
+  ],
+  "action": {
+    "default_icon": {
+      "16": "/images/icon_16.png",
+      "24": "/images/icon_24.png",
+      "43": "/images/icon_32.png",
+      "48": "/images/icon_48.png",
+      "128": "/images/icon_128.png"
+    }
+  },
+  "icons": {
+    "16": "/images/icon_16.png",
+    "24": "/images/icon_24.png",
+    "43": "/images/icon_32.png",
+    "48": "/images/icon_48.png",
+    "128": "/images/icon_128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [ "*://www.avito.ru/favorites*" ],
+      "js": [ "list.js" ],
+      "run_at": "document_end"
+    }
+  ]
+}
